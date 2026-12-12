@@ -22,6 +22,45 @@ export interface PatientFaq {
   answer: string;
 }
 
+export type VideoSceneId =
+  | "intro"
+  | "label"
+  | "sheet"
+  | "open"
+  | "sample"
+  | "close"
+  | "store";
+
+export interface VideoGuideScene {
+  id: VideoSceneId;
+  stepLabel: string;
+  title: string;
+  caption: string;
+  narration: string;
+  tip: string;
+  startSec: number;
+  endSec: number;
+}
+
+export type FeedbackCategory = "guide" | "question" | "experience" | "suggestion";
+
+export interface FeedbackCategoryOption {
+  id: FeedbackCategory;
+  label: string;
+}
+
+export interface FeedbackEntry {
+  id: string;
+  author: string;
+  category: FeedbackCategory;
+  rating: number;
+  tags: string[];
+  message: string;
+  dateLabel: string;
+  helpfulCount: number;
+  isUserCreated?: boolean;
+}
+
 export const IMPORTANCE_PILLARS: ImportancePillar[] = [
   {
     stat: "כ־90%",
@@ -90,9 +129,91 @@ export const COLLECTION_STEPS: CollectionStep[] = [
   },
   {
     number: "06",
-    title: "שומרים בקירור ומוסרים למעבדה",
+    title: "שומרים בקירור ומוסרים לחדר אחיות",
     description:
-      "הכניסו את המבחנה לשקית האטומה, שמרו במקרר (לא במקפיא) ומסרו למעבדת המרפאה בהקדם — רצוי תוך 24–48 שעות.",
+      "הכניסו את המבחנה לשקית האטומה, שמרו במקרר (לא במקפיא) ומסרו לחדר אחיות במרפאה בהקדם — רצוי תוך 24–48 שעות.",
+  },
+];
+
+export const VIDEO_TOTAL_DURATION_SEC = 63;
+
+export const VIDEO_GUIDE_SCENES: VideoGuideScene[] = [
+  {
+    id: "intro",
+    stepLabel: "פתיחה",
+    title: "מכירים את ערכת הבדיקה הביתית",
+    caption: "בדיקה נקייה ופשוטה בבית — ללא צום, ללא שינוי תזונה ובדגימה אחת בלבד.",
+    narration:
+      "שלום וברוכים הבאים להדרכה לביצוע בדיקת דם סמוי בצואה בבית. הבדיקה פשוטה, נקייה ומהירה, ללא צורך בצום או בשינוי תזונה.",
+    tip: "ודאו שיש ברשותכם מבחנת איסוף, נייר איסוף ושקית אטומה.",
+    startSec: 0,
+    endSec: 9,
+  },
+  {
+    id: "label",
+    stepLabel: "שלב 01",
+    title: "בודקים תוקף ורושמים פרטים אישיים",
+    caption: "בדקו שהמבחנה בתוקף וכתבו על המדבקה שם מלא, תעודת זהות ותאריך איסוף.",
+    narration:
+      "שלב ראשון: בדקו את תאריך התוקף על גבי המבחנה, ורשמו בבירור על המדבקה את השם המלא, מספר תעודת הזהות ותאריך ביצוע הבדיקה.",
+    tip: "רישום ברור מונע עיכוב בקליטת הדגימה ובפענוח.",
+    startSec: 9,
+    endSec: 18,
+  },
+  {
+    id: "sheet",
+    stepLabel: "שלב 02",
+    title: "מכינים משטח איסוף נקי ויבש",
+    caption: "הניחו את נייר האיסוף על האסלה כך שהצואה לא תבוא במגע עם מים או שתן.",
+    narration:
+      "שלב שני: הניחו את נייר האיסוף המתכלה מהערכה או כלי נקי ויבש, כך שהדגימה לא תיגע במי האסלה, בשתן או בחומרי ניקוי.",
+    tip: "מגע עם מי האסלה או סבון עלול לשבש את תוצאת הבדיקה.",
+    startSec: 18,
+    endSec: 27,
+  },
+  {
+    id: "open",
+    stepLabel: "שלב 03",
+    title: "פותחים את המבחנה ומשאירים את הנוזל",
+    caption: "סובבו ומשכו את הפקק המחובר למקלון. השאירו את הנוזל השקוף בתוך המבחנה.",
+    narration:
+      "שלב שלישי: סובבו בעדינות את הפקק ושלפו את מקלון האיסוף. חשוב להשאיר את הנוזל השקוף שבתוך המבחנה ולא לשפוך אותו.",
+    tip: "הנוזל השקוף שומר על יציבות הדגימה עד לבדיקה.",
+    startSec: 27,
+    endSec: 36,
+  },
+  {
+    id: "sample",
+    stepLabel: "שלב 04",
+    title: "אוספים דגימה עדינה מ־4 עד 6 נקודות",
+    caption: "העבירו את קצה המקלון בעדינות על פני הצואה עד שהחריצים מתמלאים בשכבה דקה.",
+    narration:
+      "שלב רביעי: העבירו את קצה המקלון בעדינות על פני הצואה בארבע עד שש נקודות שונות, עד שהחריצים מתמלאים בשכבה דקה בלבד.",
+    tip: "מספיקה כמות קטנה מאוד — אין להעמיס עודף צואה על המקלון.",
+    startSec: 36,
+    endSec: 45,
+  },
+  {
+    id: "close",
+    stepLabel: "שלב 05",
+    title: "סוגרים עד קליק והופכים בעדינות",
+    caption: "החזירו את המקלון למבחנה, סגרו בחוזקה עד להישמע קליק והפכו פעמיים־שלוש.",
+    narration:
+      "שלב חמישי: החזירו את המקלון למבחנה, סגרו בחוזקה עד לשמיעת קליק, והפכו בעדינות פעמיים עד שלוש לערבוב הדגימה בנוזל.",
+    tip: "אין לפתוח שוב את המבחנה לאחר הסגירה.",
+    startSec: 45,
+    endSec: 54,
+  },
+  {
+    id: "store",
+    stepLabel: "שלב 06",
+    title: "שומרים בקירור ומוסרים לחדר אחיות",
+    caption: "הכניסו לשקית האטומה, שמרו במקרר (לא במקפיא) ומסרו לחדר אחיות תוך 24–48 שעות.",
+    narration:
+      "שלב שישי ואחרון: הכניסו את המבחנה לשקית האטומה, שמרו אותה במקרר אך לא במקפיא, ומסרו לחדר אחיות במרפאה בהקדם האפשרי.",
+    tip: "מסרו את השקית האטומה בחדר אחיות במרפאה — התוצאות מתקבלות לרוב תוך מספר ימים.",
+    startSec: 54,
+    endSec: 63,
   },
 ];
 
@@ -143,5 +264,56 @@ export const PATIENT_FAQS: PatientFaq[] = [
     question: "מתי אסור להסתפק בבדיקת דם סמוי ויש לפנות ישירות לרופא?",
     answer:
       "אם מופיעים תסמינים כמו דם גלוי בצואה, שינוי מתמשך בהרגלי היציאות, כאבי בטן ממושכים, ירידה לא מוסברת במשקל או אנמיה מחוסר ברזל — וכן במקרה של קרוב משפחה מדרגה ראשונה שחלה בסרטן המעי הגס — יש לפנות לרופא להתאמת בירור ישיר.",
+  },
+];
+
+export const FEEDBACK_CATEGORIES: FeedbackCategoryOption[] = [
+  { id: "guide", label: "משוב על המדריך" },
+  { id: "question", label: "שאלה על הבדיקה" },
+  { id: "experience", label: "חוויה אישית" },
+  { id: "suggestion", label: "הצעה לשיפור" },
+];
+
+export const FEEDBACK_QUICK_TAGS: string[] = [
+  "הסרטון ברור ומובן",
+  "ההסבר מרגיע",
+  "השלבים פשוטים לביצוע",
+  "עזר לי להבין את התוצאות",
+  "חסר לי מידע נוסף",
+];
+
+export const INITIAL_FEEDBACK_ENTRIES: FeedbackEntry[] = [
+  {
+    id: "seed-1",
+    author: "רונית כ.",
+    category: "guide",
+    rating: 5,
+    tags: ["הסרטון ברור ומובן", "השלבים פשוטים לביצוע"],
+    message:
+      "דחיתי את הבדיקה חודשים כי לא הבנתי איך בדיוק אוספים את הדגימה. הסרטון המונפש והשלבים הקצרים עשו הכול כל כך פשוט ונקי — ביצעתי היום תוך חמש דקות.",
+    dateLabel: "לפני 3 ימים",
+    helpfulCount: 12,
+  },
+  {
+    id: "seed-2",
+    author: "אבי מ.",
+    category: "experience",
+    rating: 5,
+    tags: ["ההסבר מרגיע", "עזר לי להבין את התוצאות"],
+    message:
+      "כשקיבלתי תוצאה חיובית נלחצתי מאוד, והחלק שמסביר שמעל 90% מהמקרים הם שפירים ממש הרגיע אותי. עברתי קולונוסקופיה בטשטוש, הסירו פוליפ קטן והכול תקין. ממליץ לכל מי שמעל גיל 50 לא לוותר.",
+    dateLabel: "לפני שבוע",
+    helpfulCount: 19,
+  },
+  {
+    id: "seed-3",
+    author: "מטופל/ת אנונימי/ת",
+    category: "question",
+    rating: 4,
+    tags: ["השלבים פשוטים לביצוע"],
+    message:
+      "חשוב מאוד שציינתם שלא צריך להפסיק מדללי דם או תוספי ברזל לפני הבדיקה, וגם לא לשפוך את הנוזל מהמבחנה. תודה על ההנחיה הברורה!",
+    dateLabel: "לפני שבועיים",
+    helpfulCount: 8,
   },
 ];

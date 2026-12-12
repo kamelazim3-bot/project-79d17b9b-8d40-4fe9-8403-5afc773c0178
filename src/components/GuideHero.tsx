@@ -4,7 +4,9 @@ import { Button } from "@/components/ui/button";
 const NAV_LINKS = [
   { href: "#importance", label: "חשיבות הבדיקה" },
   { href: "#how-to", label: "הדרכה לביצוע" },
+  { href: "#video", label: "סרטון הדרכה" },
   { href: "#followup", label: "תוצאות וטיפול המשך" },
+  { href: "#feedback", label: "משוב ותגובות" },
 ];
 
 export function GuideHero() {

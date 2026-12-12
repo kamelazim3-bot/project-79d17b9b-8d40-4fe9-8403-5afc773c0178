@@ -1,6 +1,7 @@
 import { CheckCircle2, Clock } from "lucide-react";
 
 import fitKitGuide from "@/assets/fit-kit-guide.jpg";
+import { VideoGuideBlock } from "@/components/VideoGuideBlock";
 import { COLLECTION_STEPS, PREPARATION_POSTPONE, PREPARATION_READY } from "@/data/fobtGuide";
 
 export function CollectionGuideSection() {
@@ -52,6 +53,8 @@ export function CollectionGuideSection() {
             />
           </div>
         </div>
+
+        <VideoGuideBlock />
 
         <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {COLLECTION_STEPS.map((step) => (

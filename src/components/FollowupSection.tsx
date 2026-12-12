@@ -10,8 +10,7 @@ import { FOLLOWUP_PATHWAY, PATIENT_FAQS } from "@/data/fobtGuide";
 
 export function FollowupSection() {
   return (
-    <>
-      <section id="followup" className="scroll-mt-16 bg-background py-20 sm:py-24">
+    <section id="followup" className="scroll-mt-16 bg-background py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="max-w-2xl">
             <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -91,16 +90,5 @@ export function FollowupSection() {
           </div>
         </div>
       </section>
-
-      <footer className="border-t border-border bg-surface-band py-10">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            המידע באתר נועד להדרכה כללית למטופלים בלבד ואינו מחליף ייעוץ רפואי אישי, אבחנה או
-            הנחיה מפורטת מצוות המרפאה או הרופא המטפל. בכל שאלה או הופעת תסמין חדש יש לפנות
-            לרופא המשפחה.
-          </p>
-        </div>
-      </footer>
-    </>
   );
 }

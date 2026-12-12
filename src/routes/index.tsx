@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { CollectionGuideSection } from "@/components/CollectionGuideSection";
+import { FeedbackSection } from "@/components/FeedbackSection";
 import { FollowupSection } from "@/components/FollowupSection";
 import { GuideHero } from "@/components/GuideHero";
 import { ImportanceSection } from "@/components/ImportanceSection";
@@ -35,7 +36,17 @@ function Index() {
         <ImportanceSection />
         <CollectionGuideSection />
         <FollowupSection />
+        <FeedbackSection />
       </main>
+      <footer className="border-t border-border bg-background py-10">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            המידע באתר נועד להדרכה כללית למטופלים בלבד ואינו מחליף ייעוץ רפואי אישי, אבחנה או
+            הנחיה מפורטת מצוות המרפאה או הרופא המטפל. בכל שאלה או הופעת תסמין חדש יש לפנות
+            לרופא המשפחה.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }
